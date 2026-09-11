@@ -3,7 +3,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { setTimeout } from 'node:timers/promises';
 
-const origin = 'https://landing.bizhelp.kr';
+const origin = process.env.SITE_ORIGIN || 'https://landing.bizhelp.kr';
+assert(['https://landing.bizhelp.kr', 'https://landing-bizhelp.web.app'].includes(origin), 'Unexpected deployment target');
 const revision = JSON.parse(await readFile('dist/deployment.json', 'utf8')).revision;
 assert.match(revision, /^[0-9a-f]{40}$/);
 async function files(directory) {

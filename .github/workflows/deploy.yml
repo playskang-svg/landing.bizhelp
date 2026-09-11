@@ -1,4 +1,4 @@
-name: Deploy Bizhelp
+name: Deploy Bizhelp to Firebase
 
 on:
   push:
@@ -29,21 +29,22 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-      - run: npx wrangler deploy --dry-run
 
   deploy:
     needs: validate
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - name: Check deployment credentials
+      - name: Check deployment identity setup
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          FIREBASE_OIDC_READY: ${{ vars.FIREBASE_OIDC_READY }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo '::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in repository Actions secrets.'
+          if [ "$FIREBASE_OIDC_READY" != 'true' ]; then
+            echo '::error::Firebase GitHub identity setup is pending. Configure the scoped OIDC provider before setting FIREBASE_OIDC_READY=true.'
             exit 1
           fi
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -55,10 +56,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Deploy existing Worker and domain
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@15.29.0
+      - name: Authenticate with short-lived GitHub identity
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          project_id: landing-bizhelp
+          workload_identity_provider: projects/180102015628/locations/global/workloadIdentityPools/github-bizhelp/providers/github
+          service_account: github-hosting@landing-bizhelp.iam.gserviceaccount.com
+      - name: Deploy to Firebase Hosting live channel
+        run: firebase deploy --only hosting --project landing-bizhelp --non-interactive
+      - name: Verify Firebase commit and files
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler deploy --message "GitHub Actions ${GITHUB_SHA}"
-      - name: Verify deployed commit and files
+          SITE_ORIGIN: https://landing-bizhelp.web.app
+        run: npm run verify:live
+      - name: Verify custom domain commit and files
+        if: vars.VERIFY_CUSTOM_DOMAIN == 'true'
         run: npm run verify:live

@@ -8,3 +8,7 @@ dist/
 .DS_Store
 qa/
 *.bak
+.firebase/
+firebase-debug.log*
+*-debug.log
+gha-creds-*.json

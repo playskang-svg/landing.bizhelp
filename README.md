@@ -2,13 +2,15 @@
 
 운영 주소: https://landing.bizhelp.kr
 
-웹사이트 소스는 `web/`, 빌드 결과는 `dist/`이며 Cloudflare Worker `adbles-landing-studio`에 배포합니다. Node.js 22 이상에서 `npm ci`, `npm run check`, `npm run build`로 로컬 검증합니다. 자세한 개발·검증 방법은 [WEBSITE.md](WEBSITE.md)를 확인하세요.
+웹사이트 소스는 `web/`, 빌드 결과는 `dist/`이며 Firebase Hosting 프로젝트·사이트 `landing-bizhelp`에 배포합니다. 기본 Hosting 주소는 https://landing-bizhelp.web.app 입니다. Node.js 22 이상에서 `npm ci`, `npm run check`, `npm run build`로 로컬 검증합니다. 자세한 개발·검증 방법은 [WEBSITE.md](WEBSITE.md)를 확인하세요.
 
-GitHub 저장소: https://github.com/playskang-svg/landing.bizhelp (비공개). `main` 푸시 → GitHub Actions 검증 → Cloudflare 배포 → 공개 파일·커밋 확인 순서로 동작합니다. PR에서는 검증만 실행합니다. 작업 전 `git pull origin main`으로 동기화하고 변경 파일을 확인하여 커밋·푸시합니다. 로컬 Wrangler 직접 배포는 사용하지 않습니다.
+GitHub 저장소: https://github.com/playskang-svg/landing.bizhelp (비공개). 브랜치 → PR 검증 → `main` 머지 → GitHub Actions의 Firebase 배포 → 공개 파일·커밋 확인 순서로 동작합니다. 작업 전 `git pull origin main`으로 동기화하고 변경 파일을 확인하여 커밋·푸시합니다. Cloudflare Workers 배포 설정은 제거했습니다.
 
 `npm run deploy`는 GitHub CLI로 원격 `main`의 배포 워크플로를 수동 실행합니다. 로컬 미커밋 변경을 배포하지 않으므로 변경사항은 먼저 커밋·푸시하세요. 수동 실행 요청 성공과 실제 배포 성공은 다릅니다. [Actions 실행 결과](https://github.com/playskang-svg/landing.bizhelp/actions/workflows/deploy.yml)를 확인하세요.
 
-최초 인증: 저장소의 [Actions Secrets](https://github.com/playskang-svg/landing.bizhelp/settings/secrets/actions)에 `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`이 필요합니다. 토큰은 해당 Cloudflare 계정과 `bizhelp.kr` 영역에 한정한 **Edit Cloudflare Workers** 권한으로 발급합니다. 로컬 OAuth 로그인·refresh token을 복사하지 않습니다. 토큰 누락 시 배포 전 단계에서 명시적으로 실패하며 기존 사이트는 유지됩니다. 토큰을 등록한 후 실패한 실행을 재실행하거나 `npm run deploy`를 실행하세요.
+최초 인증: GitHub OIDC로 `github-hosting@landing-bizhelp.iam.gserviceaccount.com`에 한시적으로 인증합니다. 서비스계정의 장기 키나 로컬 로그인 토큰을 GitHub에 저장하지 않습니다. `scripts/setup-github-oidc.mjs`를 인자 없이 실행하면 프로젝트·권한·저장소 조건을 확인할 수 있습니다. IAM 설정 승인 후 `--apply`로 등록하고 저장소 변수 `FIREBASE_OIDC_READY=true`를 설정합니다. 이 변수가 준비되기 전에는 배포 전 단계에서 명시적으로 실패합니다.
+
+도메인 이전은 `autopub_f`의 `firebase-domain.mjs`로 처리합니다. DNS 제공자는 Cloudflare이며 대상 호스트의 DNS를 Firebase로 연결합니다. Hosting 배포 인증과 DNS 수정 인증은 별개입니다. DNS 연결·인증서 완료 후 저장소 변수 `VERIFY_CUSTOM_DOMAIN=true`를 켜면 매 배포에서 `landing.bizhelp.kr`도 검증합니다.
 
 아래는 보관 중인 기존 서비스 등록 자료입니다.
 
