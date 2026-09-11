@@ -10,7 +10,9 @@
     "dev": "node scripts/serve.mjs web",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs dist",
-    "deploy": "npm run build && wrangler deploy"
+    "check": "node scripts/check.mjs",
+    "verify:live": "node scripts/verify-live.mjs",
+    "deploy": "gh workflow run deploy.yml --repo playskang-svg/landing.bizhelp --ref main"
   },
   "devDependencies": {
     "wrangler": "4.131.0"

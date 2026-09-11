@@ -2,9 +2,13 @@
 
 운영 주소: https://landing.bizhelp.kr
 
-웹사이트 소스는 `web/`, 빌드 결과는 `dist/`이며 Cloudflare Worker `adbles-landing-studio`에 배포합니다. Node.js 22 이상에서 `npm ci`, `npm run build`, `npm run deploy` 순서로 실행합니다. 배포에는 기존 Cloudflare 계정 인증이 필요합니다. 자세한 개발·검증 방법은 [WEBSITE.md](WEBSITE.md)를 확인하세요.
+웹사이트 소스는 `web/`, 빌드 결과는 `dist/`이며 Cloudflare Worker `adbles-landing-studio`에 배포합니다. Node.js 22 이상에서 `npm ci`, `npm run check`, `npm run build`로 로컬 검증합니다. 자세한 개발·검증 방법은 [WEBSITE.md](WEBSITE.md)를 확인하세요.
 
-GitHub 저장소: https://github.com/playskang-svg/landing.bizhelp (비공개). GitHub는 소스 보관용이며 배포는 로컬에서 `npm run deploy`로 실행합니다. 배포 전 `git pull origin main`으로 동기화하고 작업 후 변경 파일을 확인하여 커밋·푸시합니다.
+GitHub 저장소: https://github.com/playskang-svg/landing.bizhelp (비공개). `main` 푸시 → GitHub Actions 검증 → Cloudflare 배포 → 공개 파일·커밋 확인 순서로 동작합니다. PR에서는 검증만 실행합니다. 작업 전 `git pull origin main`으로 동기화하고 변경 파일을 확인하여 커밋·푸시합니다. 로컬 Wrangler 직접 배포는 사용하지 않습니다.
+
+`npm run deploy`는 GitHub CLI로 원격 `main`의 배포 워크플로를 수동 실행합니다. 로컬 미커밋 변경을 배포하지 않으므로 변경사항은 먼저 커밋·푸시하세요. 수동 실행 요청 성공과 실제 배포 성공은 다릅니다. [Actions 실행 결과](https://github.com/playskang-svg/landing.bizhelp/actions/workflows/deploy.yml)를 확인하세요.
+
+최초 인증: 저장소의 [Actions Secrets](https://github.com/playskang-svg/landing.bizhelp/settings/secrets/actions)에 `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`이 필요합니다. 토큰은 해당 Cloudflare 계정과 `bizhelp.kr` 영역에 한정한 **Edit Cloudflare Workers** 권한으로 발급합니다. 로컬 OAuth 로그인·refresh token을 복사하지 않습니다. 토큰 누락 시 배포 전 단계에서 명시적으로 실패하며 기존 사이트는 유지됩니다. 토큰을 등록한 후 실패한 실행을 재실행하거나 `npm run deploy`를 실행하세요.
 
 아래는 보관 중인 기존 서비스 등록 자료입니다.
 

@@ -62,11 +62,13 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/verify.mjs
 
 ## 배포 인계
 
-자동배포 파이프라인은 `wrangler.jsonc`의 독립 Worker `adbles-landing-studio`를 사용하며 `dist/`만 공개합니다. 운영 도메인은 `https://landing.bizhelp.kr`입니다. 새 사이트이므로 기존 batterycall 배포 설정이나 도메인을 재사용하지 않습니다.
+`.github/workflows/deploy.yml`이 `main` 푸시를 받아 검증·빌드 후 `wrangler.jsonc`의 Worker `adbles-landing-studio`에 `dist/`만 배포합니다. 운영 도메인은 `https://landing.bizhelp.kr`입니다. PR은 검증만 실행하며 배포 인증은 GitHub Actions Secrets의 `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`를 사용합니다. 설정 방법은 README를 확인하세요.
+
+배포 전 `git pull origin main`으로 동기화하고 검증 후 변경사항을 커밋·푸시합니다. 로컬에서 Wrangler로 직접 배포하지 않습니다. 이미 푸시한 원격 `main`을 수동 재배포하려면 GitHub CLI 인증이 된 로컬에서 다음 명령을 실행합니다.
 
 ```sh
 cd /Users/sgk/dev/landingpage
 npm run deploy
 ```
 
-배포 후 최상위 페이지, 폰트·이미지 HTTP 200, 모바일 문의 버튼, 문자 수신번호, 복사 기능을 확인합니다.
+워크플로는 배포 후 `npm run verify:live`로 공개 파일과 빌드 결과를 대조합니다. `/deployment.json`의 커밋 SHA도 대조하므로 이전 버전의 HTTP 200만으로 완료 처리하지 않습니다. Cloudflare가 `robots.txt` 앞에 관리 정책을 추가하는 경우 원래 사이트 지시문이 보존되어 있는지 확인합니다. 모바일 문의 버튼, 문자 수신번호, 복사 기능 검증은 위 브라우저 검증 명령을 사용합니다.
