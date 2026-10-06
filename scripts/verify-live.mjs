@@ -21,7 +21,12 @@ for (let attempt = 1; attempt <= 6; attempt++) {
   try {
     for (const path of paths) {
       const relative = path.slice('dist/'.length);
-      const url = new URL(relative === 'index.html' ? '/' : `/${relative}`, origin);
+      // Cloudflare serves HTML at clean URLs (foo.html -> /foo, dir/index.html -> /dir/) and redirects the file URLs.
+      let pathname = `/${relative}`;
+      if (relative === 'index.html') pathname = '/';
+      else if (relative.endsWith('/index.html')) pathname = `/${relative.slice(0, -'index.html'.length)}`;
+      else if (relative.endsWith('.html')) pathname = `/${relative.slice(0, -'.html'.length)}`;
+      const url = new URL(pathname, origin);
       url.searchParams.set('deploy', revision);
       const actual = execFileSync('curl', ['--fail', '--silent', '--show-error', '--max-time', '20', url.href], { maxBuffer: 10 * 1024 * 1024 });
       const expected = await readFile(path);
