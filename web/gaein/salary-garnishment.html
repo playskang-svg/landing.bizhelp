@@ -168,7 +168,7 @@ footer strong{color:#e1e7f5}
 
 <script>
 (function(){
-  var FORM_URL='https://appu.kr/?i=12539471&t=o&f=o';
+  var FORM_URL='https://www.adlix.co.kr/stat/cpa.asp?cb_param1=21452422&cb_param3=6936734&f=o&t=o';
   var params=new URLSearchParams(location.search);
   var utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(params.get(k))utm[k]=params.get(k);});
   function track(name,data){
@@ -269,7 +269,7 @@ footer strong{color:#e1e7f5}
     if(!box.getAttribute('data-ready')){
       box.innerHTML='<div class="formhead"><h3>전문 법률사무소 상담 신청</h3><p>아래 신청서는 광고주(개인회생·개인파산 전문 법률사무소) 접수 폼입니다.</p></div>'
         +'<div class="remind">진단에서 선택하신 <b>'+esc(L.debt[ans.debt])+'</b> 구간에 맞춰 채무금액을 입력해 주세요. 입력 정보는 이 페이지에 저장되지 않고 접수 폼으로 직접 전달됩니다.</div>'
-        +'<div class="frame"><iframe id="adFrame" title="상담 신청서" src="'+FORM_URL+'"></iframe></div>';
+        +'<div class="frame"><iframe id="adFrame" title="상담 신청서" src="'+FORM_URL+'&cb_param2='+encodeURIComponent(utm.utm_campaign||'direct')+'"></iframe></div>';
       box.setAttribute('data-ready','1');
     }
     box.classList.remove('hidden');
