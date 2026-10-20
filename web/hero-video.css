@@ -1,0 +1,18 @@
+.biz-hero{position:relative;isolation:isolate;overflow:hidden;min-height:510px;padding:76px 60px 38px;border-radius:20px;background:#20262a;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.hero-video,.hero-video::after{position:absolute;inset:0}
+.hero-video{z-index:-1;background:#303531 url('./assets/concepts/interior.jpg') center/cover}
+.hero-video video{width:100%;height:100%;object-fit:cover;display:block}
+.hero-video::after{content:"";background:linear-gradient(90deg,rgba(13,18,20,.88) 0%,rgba(18,22,24,.75) 46%,rgba(19,23,25,.42) 100%),linear-gradient(0deg,rgba(12,16,18,.66),transparent 44%)}
+.biz-hero .hero-heading{position:relative;z-index:1;grid-template-columns:1.5fr 1fr;gap:36px}
+.biz-hero .eyebrow,.biz-hero .hero-intro>p,.biz-hero .hero-bottom,.biz-hero .hero-bottom small{color:#f3f2ee}
+.biz-hero .eyebrow{font-weight:650;letter-spacing:.12em}
+.biz-hero h1{color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.28)}
+.biz-hero h1 span{color:#ffc5ad}
+.biz-hero .hero-intro>p{font-size:15px;line-height:1.85;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.biz-hero .button.ink{background:#f4ab90;color:#222324;font-weight:700}
+.biz-hero .button.ink:hover{background:#ffd0bc}
+.biz-hero .hero-bottom{position:relative;z-index:1;width:100%;border-top:1px solid rgba(255,255,255,.35);padding-top:19px;margin-top:56px}
+.biz-hero .hero-bottom p span{color:#f4ab90}
+@media(max-width:1023px){.biz-hero{min-height:450px;padding:54px 36px 30px}.biz-hero .hero-heading{grid-template-columns:1.3fr 1fr;gap:25px}.biz-hero .hero-intro>p{font-size:13px}}
+@media(max-width:639px){.biz-hero{min-height:520px;padding:40px 24px 24px;border-radius:12px}.biz-hero .hero-heading{display:block}.biz-hero h1{font-size:clamp(30px,8vw,46px)}.biz-hero .hero-intro{margin-top:28px}.biz-hero .hero-intro>p{font-size:14px}.biz-hero .hero-bottom{margin-top:38px;line-height:1.7}.hero-video::after{background:linear-gradient(180deg,rgba(14,18,20,.82),rgba(14,18,20,.66) 58%,rgba(14,18,20,.8))}}
+@media(prefers-reduced-motion:reduce){.hero-video video{display:none}}
