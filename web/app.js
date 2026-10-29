@@ -14,7 +14,7 @@
     const selected = (key) => data.getAll(key).join(', ') || '상담 후 결정';
     const notes = String(data.get('notes') || '').trim();
     const message = [
-      '[비즈헬프 랜딩페이지 제작 문의]',
+      '[비즈헬프 제작 문의]',
       '',
       `필요한 페이지: ${selected('pageType')}`,
       `필요한 기능: ${selected('feature')}`,
@@ -39,6 +39,10 @@
   document.querySelectorAll('[data-plan]').forEach(button => {
     button.addEventListener('click', () => {
       plan.value = button.dataset.plan;
+      if (button.dataset.plan === 'DIGITAL_CARD') {
+        form.querySelector('input[name="pageType"][value="디지털 명함"]').checked = true;
+        form.querySelector('input[name="feature"][value="QR·SNS·문자 공유"]').checked = true;
+      }
       updateMessage();
       document.querySelector('#inquiry').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       plan.focus({ preventScroll: true });

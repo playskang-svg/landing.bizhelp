@@ -5,7 +5,7 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const base = process.env.TEST_URL || 'http://127.0.0.1:4173';
 await mkdir('qa', { recursive: true });
 const browserArgs = process.env.HOST_RESOLVER_RULES ? [`--host-resolver-rules=${process.env.HOST_RESOLVER_RULES}`] : [];
-const browser = await chromium.launch({ headless: true, args: browserArgs });
+const browser = await chromium.launch({ headless: true, args: browserArgs, ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}) });
 const report = [];
 try {
   const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'], viewport: { width: 1440, height: 1000 } });
@@ -36,7 +36,25 @@ try {
   assert(await page.locator('#sample-pilates').isVisible());
   await page.keyboard.press('Home');
   assert(await page.locator('#sample-interior').isVisible());
+  await page.locator('#sample-interior .sample-expand').click();
+  assert(await page.locator('#sample-dialog').isVisible());
+  assert((await page.locator('#sample-dialog img').getAttribute('alt')).includes('온결 인테리어'));
+  await page.locator('.sample-dialog-close').click();
+  assert(!(await page.locator('#sample-dialog').isVisible()));
   report.push('PASS: Bizhelp brand, four gallery tabs/images, previous/next wrap, keyboard navigation, no case links, developer phone notice');
+  assert.equal(await page.locator('.price-line.free-plan .price-action strong').textContent(), '현재 무료 제공');
+  await page.locator('#edit-card-name').fill('김비즈');
+  await page.locator('#edit-card-front').fill('새로운 첫인상');
+  assert.equal(await page.locator('#card-front-name').textContent(), '김비즈');
+  assert.equal(await page.locator('#card-front-line').textContent(), '새로운 첫인상');
+  await page.locator('[data-side="back"]').click();
+  assert(await page.locator('.digital-card-back').isVisible());
+  assert(!(await page.locator('.digital-card-front').isVisible()));
+  assert.equal(await page.locator('#card-back-name').textContent(), '김비즈');
+  assert((await page.locator('.card-qr img').getAttribute('src')).includes('digital-card-demo-qr.svg'));
+  await page.locator('#card-copy-link').click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'https://landing.bizhelp.kr/#digital-card');
+  report.push('PASS: free basic page, sample enlargement, digital card front/back editing, QR, share link copy');
   await page.evaluate(() => scrollTo(0, 0));
   for (const width of [1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -48,7 +66,7 @@ try {
     report.push(`PASS: ${width}px layout, no horizontal overflow`);
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.getByRole('button', { name: '이 구성으로 문의' }).nth(1).click();
+  await page.getByRole('button', { name: '맞춤 제작 문의' }).click();
   assert.equal(await page.locator('#plan').inputValue(), 'DELUXE');
   await page.getByLabel('상담·예약 접수', { exact: true }).check();
   await page.getByLabel('전화·문자 연결', { exact: true }).check();
@@ -56,11 +74,16 @@ try {
   const message = await page.locator('#message').inputValue();
   const href = await page.locator('#sms-link').getAttribute('href');
   assert(href.startsWith('sms:01055160301?body='));
-  assert.equal(decodeURIComponent(href.split('body=')[1]), message);
+  assert.equal(decodeURIComponent(href.split('body=')[1]).replaceAll('\r\n', '\n'), message);
   assert(message.includes('DELUXE') && message.includes('상담·예약 접수') && message.includes('<상담>'));
   await page.locator('#copy-message').click();
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), message);
+  assert.equal((await page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r\n', '\n'), message);
   report.push('PASS: package selection, checkboxes, Korean/newline encoding, Android/default SMS URI, clipboard');
+  await page.getByRole('button', { name: '디지털 명함 제작 문의' }).click();
+  assert.equal(await page.locator('#plan').inputValue(), 'DIGITAL_CARD');
+  assert((await page.locator('#message').inputValue()).includes('QR·SNS·문자 공유'));
+  assert((await page.locator('#card-sms-share').getAttribute('href')).includes('body='));
+  report.push('PASS: digital card inquiry populates plan and sharing feature');
   await page.getByRole('button', { name: '초기화', exact: true }).click();
   await page.waitForFunction(() => document.querySelector('#message').value.includes('관심 패키지: 상담 후 결정'));
   assert.equal(await page.locator('input:checked').count(), 0);

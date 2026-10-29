@@ -22,4 +22,16 @@
   });
   document.querySelector('#sample-prev').addEventListener('click', () => show(current - 1));
   document.querySelector('#sample-next').addEventListener('click', () => show(current + 1));
+  const dialog = document.querySelector('#sample-dialog');
+  const enlarged = dialog.querySelector('img');
+  document.querySelectorAll('.sample-expand').forEach((button, index) => {
+    button.addEventListener('click', () => {
+      const image = panels[index].querySelector('figure img');
+      enlarged.src = image.currentSrc || image.src;
+      enlarged.alt = image.alt;
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('.sample-dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 })();
