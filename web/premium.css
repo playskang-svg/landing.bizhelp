@@ -315,3 +315,9 @@ body.biz-v2 .mobile-contact>a:last-child{background:var(--bh-ink);border-color:v
  body.biz-v2 *,body.biz-v2 *::before,body.biz-v2 *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
  body.biz-v2 .mosaic-motion video{display:none}
 }
+@media(max-width:359px){
+ body.biz-v2 .digital-card-back{gap:8px}
+ body.biz-v2 .digital-card-back>div:first-child{min-width:0}
+ body.biz-v2 .digital-card-back p{font-size:15px}
+ body.biz-v2 .card-editor{grid-template-columns:1fr}
+}
