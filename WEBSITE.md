@@ -1,10 +1,10 @@
 # 비즈헬프 랜딩페이지
 
-실제 서비스 소스는 `web/`, 배포 결과물은 `dist/`입니다. 기존 참고 자료·이미지·샘플은 보존했습니다. 운영 호스팅은 Firebase Hosting `landing-bizhelp`, 운영 주소는 `https://landing.bizhelp.kr`입니다. 문자 작성 링크만 제공하며 사이트가 문자를 대신 발송하지는 않습니다.
+실제 서비스 소스는 `web/`, 배포 결과물은 `dist/`입니다. 기존 참고 자료·이미지·샘플은 보존했습니다. 운영 주소 `https://landing.bizhelp.kr`은 Cloudflare Worker `adbles-landing-studio`가 제공합니다. 문자 작성 링크만 제공하며 사이트가 문자를 대신 발송하지는 않습니다.
 
 ## 실행
 
-Node.js 22 이상에서 `npm ci`로 프로젝트를 준비합니다. 개발·빌드 스크립트는 Node.js 기본 모듈만 사용합니다. GitHub 배포에서는 Firebase CLI 15.29.0을 사용합니다.
+Node.js 22 이상에서 `npm ci`로 프로젝트를 준비합니다. 개발·빌드 스크립트는 Node.js 기본 모듈만 사용합니다. 배포에는 `wrangler.jsonc`의 기존 Worker 설정을 사용합니다.
 
 ```sh
 cd /Users/sgk/dev/landingpage
@@ -66,7 +66,7 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/verify.mjs
 
 ## 배포 인계
 
-`.github/workflows/deploy.yml`이 `main` 푸시를 받아 검증·빌드 후 `firebase.json`의 Hosting 사이트 `landing-bizhelp`에 `dist/`만 배포합니다. 운영 도메인은 `https://landing.bizhelp.kr`입니다. PR은 검증만 실행하며 배포 인증은 GitHub OIDC를 사용합니다. 최초 IAM 설정과 저장소 변수는 README를 확인하세요.
+`.github/workflows/deploy.yml`이 `main` 푸시를 받아 검증·빌드 후 `wrangler.jsonc`의 Worker `adbles-landing-studio`에 `dist/`를 배포합니다. 운영 도메인은 `https://landing.bizhelp.kr`입니다. PR은 검증만 실행합니다. GitHub Actions가 결제·사용 한도 문제로 실행되지 않을 때는 `main` 머지 후 인증된 로컬 Wrangler에서 같은 설정을 배포하고 라이브 검증을 실행합니다.
 
 배포 전 `git pull origin main`으로 동기화하고 검증 후 변경사항을 브랜치에 커밋·푸시하여 PR로 머지합니다. 이미 푸시한 원격 `main`을 수동 재배포하려면 GitHub CLI 인증이 된 로컬에서 다음 명령을 실행합니다.
 
@@ -75,4 +75,4 @@ cd /Users/sgk/dev/landingpage
 npm run deploy
 ```
 
-워크플로는 배포 후 `npm run verify:live`로 공개 파일과 빌드 결과를 대조합니다. `/deployment.json`의 커밋 SHA도 대조하므로 이전 버전의 HTTP 200만으로 완료 처리하지 않습니다. `SITE_ORIGIN=https://landing-bizhelp.web.app`으로 Firebase 기본 주소를 검증하고, `VERIFY_CUSTOM_DOMAIN=true`이면 운영 도메인도 검증합니다. 모바일 문의 버튼, 문자 수신번호, 복사 기능 검증은 위 브라우저 검증 명령을 사용합니다.
+워크플로는 배포 후 `npm run verify:live`로 운영 도메인의 공개 파일과 빌드 결과를 대조합니다. `/deployment.json`의 커밋 SHA도 대조하므로 이전 버전의 HTTP 200만으로 완료 처리하지 않습니다. 모바일 문의 버튼, 문자 수신번호, 복사 기능 검증은 위 브라우저 검증 명령을 사용합니다.
