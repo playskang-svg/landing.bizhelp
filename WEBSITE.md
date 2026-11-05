@@ -28,10 +28,14 @@ npm run preview
 - `web/redesign.css`: 비즈헬프의 차콜·코럴 색상과 개편된 레이아웃
 - `web/gallery.js`: 업종 탭, 이전·다음, 키보드 방향키로 샘플 전환
 - `web/app.js`: 체크 항목→문자 생성, iOS/Android 링크 분기, 복사·초기화
+- `web/interior/index.html`, `web/repair/index.html`: 인테리어·집수리 업종 광고 랜딩. 상담 버튼은 `m.bizhelp.kr`로 UTM과 함께 연결
+- `web/industry.css`, `web/industry.js`: 두 업종 랜딩 공용 디자인·동작(히어로 영상/슬라이드, 폰 목업, 스크롤 등장, 작업 전·후 슬라이더, GA4 CTA 이벤트)
+- `web/assets/industry/`: 업종 랜딩 전용 이미지와 화면 예시. 출처는 `concepts/bizhelp/ASSETS.md`
 - `web/robots.txt`, `web/sitemap.xml`: `landing.bizhelp.kr` 검색엔진 접근·주소 안내
 - `web/assets/`: 로컬 폰트와 네 업종 디자인 예시 이미지
 - `concepts/bizhelp/`: 인테리어·필라테스·교육·카페 시안 HTML/CSS, 이미지 생성 원본 및 제작 기록. 배포 대상 아님
 - `scripts/render-concepts.mjs`: 시안을 브라우저에서 렌더링해 사례 이미지 생성
+- `scripts/render-mockups.mjs`: 업종 랜딩의 폰 화면 예시(가상 브랜드)를 렌더링
 - `scripts/build.mjs`, `scripts/serve.mjs`: 의존성 없는 빌드·미리보기 서버
 - `scripts/verify.mjs`: 브라우저 기능 검증
 - `qa/`: 화면 캡처와 검증 결과. 배포 대상 아님

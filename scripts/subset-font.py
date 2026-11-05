@@ -6,7 +6,9 @@ from fontTools.ttLib import TTFont
 root = Path(__file__).resolve().parent.parent
 source = root / 'assets/PretendardVariable.original.woff2'
 target = root / 'web/assets/AdblesSans.woff2'
-text = ''.join((root / 'web' / f).read_text() for f in ['index.html', 'app.js', 'gallery.js', 'styles.css', 'redesign.css'])
+sources = ['index.html', 'app.js', 'gallery.js', 'styles.css', 'redesign.css',
+           'industry.css', 'industry.js', 'interior/index.html', 'repair/index.html']
+text = ''.join((root / 'web' / f).read_text() for f in sources)
 text += ''.join(chr(i) for i in range(32, 127))
 font = TTFont(source)
 options = subset.Options()
