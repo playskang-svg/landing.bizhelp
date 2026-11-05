@@ -42,7 +42,7 @@ try {
   await page.locator('.sample-dialog-close').click();
   assert(!(await page.locator('#sample-dialog').isVisible()));
   report.push('PASS: Bizhelp brand, four gallery tabs/images, previous/next wrap, keyboard navigation, no case links, developer phone notice');
-  assert.equal(await page.locator('.price-line.free-plan .price-action strong').textContent(), '현재 무료 제공');
+  assert.equal(await page.locator('.price-line.free-plan .price-action strong').textContent(), '69,000원부터');
   await page.locator('#edit-card-name').fill('김비즈');
   await page.locator('#edit-card-front').fill('새로운 첫인상');
   assert.equal(await page.locator('#card-front-name').textContent(), '김비즈');
