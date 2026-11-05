@@ -27,3 +27,46 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/render-con
 ```
 
 브라우저는 백그라운드에서 실행되며 사용자 화면을 띄우지 않습니다. 갤러리 설명에는 전체 페이지 기획 방향을 함께 기재했습니다.
+
+---
+
+# 업종 광고 랜딩 자산 (`web/assets/industry/`)
+
+2026-11-05. `/interior/`, `/repair/` 광고 랜딩에서 쓰는 이미지와 화면 예시입니다.
+
+## 사진
+
+`web/preview/`의 시안용 원본 사진을 ffmpeg로 webp 변환해 재사용했습니다. 원본은 저장소에 그대로 둡니다.
+
+| 파일 | 원본 | 쓰임 |
+|---|---|---|
+| `repair-hero-1~3.webp` | `cheonan-bangyeok/img2`, `cheonan-dobae/before`, `cheonan-dobae/hero` | 집수리 히어로 배경 3장. CSS로 느린 줌·교차 전환 |
+| `repair-hero-poster.webp` | `repair-hero-1` 복사 | OG 이미지·미리 불러오기 |
+| `repair-before/after.webp` | `cheonan-dobae/before`, `after` | 작업 전·후 슬라이더 |
+| `repair-work.webp` | `cheonan-bangyeok/img2` | 집수리 마무리 CTA 배경 |
+| `repair-room.webp` | `cheonan-aircon/hero` | 화면 예시 안 사례 사진 |
+| `interior-living.webp` | `cheonan-dobae/hero` | 인테리어 마무리 CTA 배경 |
+| `interior-detail.webp` | `cheonan-aircon/after` | 화면 예시 안 사례 사진 |
+| `interior-hero-poster.webp` | `web/assets/hero-cinematic.mp4` 0.2초 프레임 | 인테리어 히어로 포스터·OG |
+
+인테리어 히어로 영상은 기존 `web/assets/hero-cinematic.mp4`를 그대로 씁니다.
+
+## 화면 예시 (폰 목업)
+
+`mock-interior.webp`, `mock-repair.webp`는 가상 브랜드 **온결 인테리어**, **한결설비**로 만든 모바일 화면입니다.
+실제 납품 사례가 아니며 페이지에도 그렇게 표기합니다. 소스는 `mockups.html`, `mockups.css`.
+
+```sh
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/render-mockups.mjs
+# /tmp 에 png가 생기면 webp로 변환
+ffmpeg -i /tmp/claude-0/mock-interior.png -quality 80 web/assets/industry/mock-interior.webp
+```
+
+## 폰트
+
+랜딩 문구를 바꾼 뒤에는 서브셋 폰트를 다시 만들어야 합니다. 빠진 글자는 시스템 폰트로 떨어집니다.
+
+```sh
+pip install fonttools brotli
+python3 scripts/subset-font.py   # interior/repair 페이지까지 포함해 서브셋
+```
